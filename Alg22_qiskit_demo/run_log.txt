@@ -1,0 +1,24 @@
+S1 = MAVLKGWE, S2 = RCHVLKGP; l = 8, n = 3, q = 4, d = 1, r = 1; total qubits = 41
+symbol codes: {'A': 0, 'C': 1, 'E': 2, 'G': 3, 'H': 4, 'K': 5, 'L': 6, 'M': 7, 'P': 8, 'R': 9, 'V': 10, 'W': 11}
+classical O0 dots: [(2, 3), (3, 4), (4, 5), (5, 6)]
+classical O1 cells: [(2, 3), (3, 4), (4, 5)]  (Omega = 3, N = 64)
+
+[1] QDMG: P(a0 = 1) = 0.0675 (exact 0.0625); cells with a0 = 1: [(2, 3), (3, 4), (4, 5), (5, 6)]
+[2] gate-level check of U.(g).U^dagger on all 64 basis inputs: passed (o = O1(x), all work registers restored)
+[3] A: P(o = 1) = 0.0465 (exact Omega/N = 0.0469); cells with o = 1: [(2, 3), (3, 4), (4, 5)]
+    figure: alg22_dotplots.png
+
+[4] fixed-point amplitude amplification, delta = 0.3 (target >= 0.91 once w_j <= Omega/N = 0.047)
+    j=0: w = 1/1   l =  1 iterations ( 3 uses of A)   P(marked): simulated 0.205, theory 0.224
+    j=1: w = 1/2   l =  1 iterations ( 3 uses of A)   P(marked): simulated 0.205, theory 0.224
+    j=2: w = 1/4   l =  2 iterations ( 5 uses of A)   P(marked): simulated 0.493, theory 0.497
+    j=3: w = 1/8   l =  3 iterations ( 7 uses of A)   P(marked): simulated 0.766, theory 0.765
+    j=4: w = 1/16  l =  4 iterations ( 9 uses of A)   P(marked): simulated 0.938, theory 0.942
+    j=5: w = 1/32  l =  5 iterations (11 uses of A)   P(marked): simulated 1.000, theory 1.000
+    j=6: w = 1/64  l =  8 iterations (17 uses of A)   P(marked): simulated 0.908, theory 0.910
+
+    Alg. 2.2 (one shot per run + classical check): verified x = (4, 5) in run j = 3; the common substring starts at S1[4], S2[5]
+
+resources of A: 41 qubits; transpiled to (u, cx): depth 3015, 1922 CNOTs
+
+[exited with code 0]
